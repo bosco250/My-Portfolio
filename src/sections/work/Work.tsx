@@ -5,11 +5,12 @@ import Typography from '@mui/material/Typography'
 import ExpandMore from '@mui/icons-material/ExpandMore'
 import Reveal from '../../components/Reveal'
 import Section, { Mark } from '../../components/Section'
-import { projects } from '../../data/portfolio'
+import { industries, projects } from '../../data/portfolio'
 import { font, navy, neutral } from '../../theme/tokens'
 import ProjectCard from './ProjectCard'
 
 const PAGE = 4
+const industryList = `${industries.slice(0, -1).join(', ')} and ${industries[industries.length - 1]}`
 
 export default function Work() {
   const [shown, setShown] = useState(PAGE)
@@ -27,7 +28,7 @@ export default function Work() {
           Selected <Mark>work</Mark>
         </>
       }
-      lede={`${projects.length} platforms running for real users, across insurance, fintech, e-mobility, B2B commerce and ERP. Open any of them for the full story.`}
+      lede={`${projects.length} platforms running for real users, across ${industryList}. Open any of them for the full story.`}
     >
       <Box sx={{ display: 'grid', gap: 5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' } }}>
         {projects.slice(0, shown).map((p, i) => (

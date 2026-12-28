@@ -60,22 +60,7 @@ export const shadow = {
 
 export const overlay = alpha(navy.deep, 0.55)
 
-export const layout = {
-  sidebarOpen: 256,
-  sidebarCollapsed: 56,
-  topBar: 52,
-  navItem: 36,
-  navItemTouch: 44,
-  panel: { sm: 420, md: 520, lg: 760, xl: 1040 },
-  panelMax: '80vw',
-  listVisible: 160,
-  nestedStep: 72,
-} as const
-
 export const motion = { fast: 150, base: 200, slow: 250 } as const
-
-/** Corner radii: soft cards and pill controls. */
-export const radius = { sm: 8, md: 12, lg: 20, pill: 999 } as const
 
 export const font = {
   sans: "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",

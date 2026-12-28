@@ -43,7 +43,7 @@ export default function Skills() {
           The toolkit behind <Mark>the work</Mark>
         </>
       }
-      lede="Everything here has been used in shipped products. I reach for proven tools first and add new ones when the problem needs them."
+      lede="The tools I build with, plus what I am learning now. I reach for proven tools first and add new ones when the problem needs them."
     >
       <Box sx={{ display: 'grid', gap: 5, gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' } }}>
         {skillGroups.map((g, i) => {

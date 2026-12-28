@@ -3,12 +3,16 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://boscodev.vercel.app/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://boscodev.vercel.app/og-image.png</image:loc>
       <image:title>Dusengimana Jean Bosco, software engineer in Kigali, Rwanda</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://boscodev.vercel.app/work/mbunda.webp</image:loc>
+      <image:title>Mbunda football fan support platform, built by Dusengimana Jean Bosco</image:title>
     </image:image>
     <image:image>
       <image:loc>https://boscodev.vercel.app/work/urutimall.webp</image:loc>

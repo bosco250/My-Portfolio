@@ -4,11 +4,13 @@ import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Typography from '@mui/material/Typography'
 import ArrowForward from '@mui/icons-material/ArrowForward'
+import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined'
 import Reveal from '../components/Reveal'
 import TypedRole from '../components/TypedRole'
 import { CodeTag, Mark, Tagline } from '../components/Section'
-import { personal, projects } from '../data/portfolio'
+import { industries, personal, projects } from '../data/portfolio'
 import { scrollToSection } from '../lib/router'
+import { useCvDownload } from '../lib/useCvDownload'
 import { blob, dashedRing, dotCluster, heroWave } from '../theme/backdrops'
 import { alpha, gold, navy, neutral } from '../theme/tokens'
 
@@ -18,13 +20,14 @@ const roles = ['full-stack engineer,', 'systems architect,', 'technical consulta
 const stats = [
   { value: String(projects.length), label: 'Platforms shipped' },
   { value: String(projects.filter((p) => p.liveUrl).length), label: 'Live public sites' },
-  { value: '5', label: 'Industries served' },
+  { value: String(industries.length), label: 'Industries served' },
 ]
 
 const heroDots = dotCluster(alpha(navy.primary, 0.18), 6, 4)
 const deskDots = dotCluster(alpha(gold.active, 0.55), 5, 3, 16)
 
 export default function Hero() {
+  const cv = useCvDownload()
   const go = (id: 'work' | 'contact') => (e: MouseEvent) => {
     e.preventDefault()
     scrollToSection(id)
@@ -97,7 +100,7 @@ export default function Hero() {
             </Reveal>
             <Reveal onLoad delay={190}>
               <Typography variant="body1" sx={{ mt: 4, maxWidth: 540, color: neutral.inkSoft, fontSize: { md: '1.0625rem' } }}>
-                I'm {personal.name}, a software engineer based in {personal.location}, working across the full stack: system architecture, backend and frontend development, database engineering, DevOps and hosting. I also advise teams as a technical consultant, and my work runs in production for companies in insurance, fintech, e-mobility and commerce.
+                I'm {personal.name}, a software engineer based in {personal.location}, working across the full stack: system architecture, backend and frontend development, database engineering, DevOps and hosting. I also advise teams as a technical consultant, and my work runs in production for companies in insurance, fintech, e-mobility, commerce and sports.
               </Typography>
             </Reveal>
             <Reveal onLoad delay={270}>
@@ -114,6 +117,9 @@ export default function Hero() {
                 >
                   Let's talk
                 </Button>
+                <Button size="large" variant="text" onClick={cv.download} disabled={cv.status === 'working'} startIcon={<FileDownloadOutlined />}>
+                  {cv.status === 'working' ? 'Preparing CV' : 'Download CV'}
+                </Button>
               </Box>
             </Reveal>
             <Reveal onLoad delay={320}>
@@ -125,9 +131,6 @@ export default function Hero() {
                     </Typography>
                     <Typography component="dd" sx={{ order: 1, m: 0, fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.2, color: navy.primary }}>
                       {s.value}
-                      <Box component="span" sx={{ color: gold.active }}>
-                        +
-                      </Box>
                     </Typography>
                   </Box>
                 ))}

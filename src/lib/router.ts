@@ -14,7 +14,13 @@ const getHash = () => window.location.hash
 export function useCaseStudyId(): string | null {
   const hash = useSyncExternalStore(subscribe, getHash, () => '')
   const match = hash.match(/^#\/work\/([^/]+)/)
-  return match ? decodeURIComponent(match[1]) : null
+  if (!match) return null
+  try {
+    return decodeURIComponent(match[1])
+  } catch {
+    // A mangled link such as #/work/%E0%A4%A: show the page, not an error.
+    return null
+  }
 }
 
 export const caseStudyHref = (id: string) => `#/work/${encodeURIComponent(id)}`

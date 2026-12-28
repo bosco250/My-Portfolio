@@ -16,9 +16,9 @@ export const roles: Role[] = experience.map((e) => ({ ...e, id: slug(`${e.compan
 export const skillGroups: SkillGroup[] = skills.map((s) => ({ ...s, id: slug(s.category) }))
 
 export const findProject = (id: string | null) => projects.find((p) => p.id === id) ?? null
-export const findRole = (id: string | null) => roles.find((r) => r.id === id) ?? null
 
 /** urutimall.com from https://urutimall.com */
 export const domain = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
-export const categories = Array.from(new Set(projects.map((p) => p.category)))
+/** A tel: link that opens the dialler with a USSD code such as *933#. */
+export const dialHref = (code: string) => `tel:${code.replace(/#/g, '%23')}`

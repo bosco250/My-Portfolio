@@ -118,7 +118,7 @@ export default function About() {
               <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: 4, rowGap: 5 }}>
                 <Fact icon={<BusinessOutlined />} label="Working at">Uruti Hub Limited</Fact>
                 <Fact icon={<PlaceOutlined />} label="Based in">{personal.location}</Fact>
-                <Fact icon={<SchoolOutlined />} label="Studying">BSE, University of Rwanda</Fact>
+                <Fact icon={<SchoolOutlined />} label="Education">BSE (Honours), University of Rwanda</Fact>
                 <Fact icon={<TranslateOutlined />} label="Speaks">English, Kinyarwanda, French</Fact>
               </Box>
 

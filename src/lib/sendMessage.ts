@@ -1,4 +1,3 @@
-import emailjs from '@emailjs/browser'
 import { personal } from '../data/portfolio'
 
 // EmailJS template fields: {{names}}, {{email}}, {{subject}}, {{message}}
@@ -15,6 +14,8 @@ export interface Message {
 
 export const subjects = ['Job offer', 'Freelance', 'Collaboration', 'Other'] as const
 
-export function sendMessage(m: Message) {
+/** The email client is loaded on first send, so it does not slow the page down. */
+export async function sendMessage(m: Message) {
+  const { default: emailjs } = await import('@emailjs/browser')
   return emailjs.send(SERVICE_ID, TEMPLATE_ID, { ...m, to_email: personal.email }, PUBLIC_KEY)
 }

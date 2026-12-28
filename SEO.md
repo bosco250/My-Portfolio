@@ -15,11 +15,10 @@ Commit and push, so Vercel publishes the new version. Then check:
 ## 2. Google Search Console (most important)
 
 1. Go to https://search.google.com/search-console and add a **URL prefix** property: `https://boscodev.vercel.app/`
-2. Choose **HTML tag** verification. Copy the code inside `content="..."`.
-3. In `index.html`, find `google-site-verification`, remove the `<!-- -->` around it and paste your code. Push.
-4. Click **Verify**.
-5. Open **Sitemaps** and submit `sitemap.xml`.
-6. Open **URL inspection**, paste `https://boscodev.vercel.app/`, click **Request indexing**.
+2. Choose **HTML file** verification. The file is already live at `/google6ae6ea1a688ead95.html`; keep it in `public/`.
+3. Click **Verify**.
+4. Open **Sitemaps** and submit `sitemap.xml`.
+5. Open **URL inspection**, paste `https://boscodev.vercel.app/`, click **Request indexing**.
 
 Expect your name to start appearing in Google within a few days to two weeks.
 

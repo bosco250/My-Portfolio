@@ -198,11 +198,12 @@ export default function ProjectCard({ project: p, index }: { project: Project; i
               href={p.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${domain(p.liveUrl)} (opens in a new tab)`}
+              aria-label={`Visit ${domain(p.liveUrl)}${p.shortcode ? ` · ${p.shortcode}` : ''} (opens in a new tab)`}
               sx={{ position: 'relative', zIndex: 2, display: 'inline-flex', alignItems: 'center', gap: 1.5, fontSize: '0.875rem', fontWeight: 600, color: navy.primary, '&:hover': { color: gold.text } }}
             >
               <OpenInNew sx={{ fontSize: 15 }} />
               {domain(p.liveUrl)}
+              {p.shortcode && ` · ${p.shortcode}`}
             </Link>
           ) : (
             <Typography sx={{ fontSize: '0.875rem', color: neutral.inkMuted }}>Private client</Typography>

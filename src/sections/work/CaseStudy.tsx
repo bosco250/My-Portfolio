@@ -11,19 +11,20 @@ import ChevronLeft from '@mui/icons-material/ChevronLeft'
 import ChevronRight from '@mui/icons-material/ChevronRight'
 import NorthEast from '@mui/icons-material/NorthEast'
 import LockOutlined from '@mui/icons-material/LockOutlined'
+import DialpadOutlined from '@mui/icons-material/DialpadOutlined'
 import ProjectVisual from '../../components/ProjectVisual'
 import TechPill from '../../components/TechPill'
 import { useContact } from '../../app/contactContext'
 import { projects } from '../../data/portfolio'
-import { domain, findProject } from '../../lib/records'
+import { dialHref, domain, findProject } from '../../lib/records'
 import { closeCaseStudy, openCaseStudy, useCaseStudyId } from '../../lib/router'
 import { blob, dotCluster } from '../../theme/backdrops'
-import { alpha, font, gold, navy, neutral, status } from '../../theme/tokens'
+import { alpha, focusRing, font, gold, navy, neutral, status } from '../../theme/tokens'
 
 const sideDots = dotCluster(alpha(navy.primary, 0.16), 6, 4)
 
-/** Scrolls normally, but without a visible scrollbar. */
-const noScrollbar = { scrollbarWidth: 'none', msOverflowStyle: 'none', '&::-webkit-scrollbar': { display: 'none' } } as const
+/** A slim, visible scrollbar, so it is clear there is more to read. */
+const slimScrollbar = { scrollbarWidth: 'thin', scrollbarColor: `${neutral.borderStrong} transparent` } as const
 
 /** Strip of semi-transparent gold tape, for ::before / ::after. */
 const tape = (side: 'left' | 'right') => ({
@@ -144,7 +145,7 @@ export default function CaseStudy() {
               flex: 1,
               minHeight: 0,
               overflowY: { xs: 'auto', md: 'hidden' },
-              ...noScrollbar,
+              ...slimScrollbar,
               display: 'grid',
               gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 5fr) minmax(0, 6fr)' },
             }}
@@ -156,7 +157,7 @@ export default function CaseStudy() {
                 isolation: 'isolate',
                 overflowX: 'hidden',
                 overflowY: { md: 'auto' },
-                ...noScrollbar,
+                ...slimScrollbar,
                 backgroundColor: neutral.canvas,
                 borderRight: { md: `1px solid ${neutral.border}` },
                 px: { xs: 4, sm: 6 },
@@ -228,7 +229,7 @@ export default function CaseStudy() {
             </Box>
 
             {/* Right: the story */}
-            <Box tabIndex={0} aria-label="Project story" sx={{ overflowY: { md: 'auto' }, ...noScrollbar, outline: 'none', px: { xs: 5, sm: 8 }, py: { xs: 7, sm: 8 } }}>
+            <Box tabIndex={0} role="region" aria-label="Project story" sx={{ overflowY: { md: 'auto' }, ...slimScrollbar, '&:focus-visible': { ...focusRing.light, outlineOffset: -4 }, px: { xs: 5, sm: 8 }, py: { xs: 7, sm: 8 } }}>
               <Typography id={titleId} variant="h2" component="h2" sx={{ fontSize: { xs: '1.625rem', sm: '2rem' } }}>
                 {p.title}
               </Typography>
@@ -250,6 +251,12 @@ export default function CaseStudy() {
                     <LockOutlined sx={{ fontSize: 14 }} />
                     Private client
                   </Box>
+                )}
+                {p.shortcode && (
+                  <Link href={dialHref(p.shortcode)} aria-label={`Dial ${p.shortcode}`} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, fontWeight: 600, color: navy.primary }}>
+                    <DialpadOutlined sx={{ fontSize: 14 }} />
+                    Dial {p.shortcode}
+                  </Link>
                 )}
               </Box>
 

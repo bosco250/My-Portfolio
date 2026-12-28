@@ -18,12 +18,12 @@ export const cvHeader = {
    */
   contactLines: [
     ['Kigali, Rwanda', '+250 786 946 188', 'dusengimana06@gmail.com'],
-    ['github.com/bosco250', 'jeanbooscodusengimana.vercel.app'],
+    ['github.com/bosco250', 'boscodev.vercel.app'],
   ],
 }
 
 export const cvSummary =
-  'Full-stack software developer with a BSc in Computer Science from the University of Rwanda and professional experience since 2024, shipping production web, mobile, and cloud applications. Has delivered live platforms across insurance, fintech, e-mobility, B2B e-commerce, and enterprise resource planning, owning each end to end from API design through deployment. Works across the JavaScript and TypeScript ecosystem (React, Next.js, Node.js, NestJS, React Native) with a focus on secure, well-structured systems: passwordless authentication (Passkeys/WebAuthn, TOTP), Rwandan financial and tax compliance, applied machine learning for risk scoring, and load and stress testing with k6 and Apache JMeter.'
+  'Full-stack software developer with a BSE (Honours) in Computer Science from the University of Rwanda and professional experience since 2024, shipping production web, mobile, and cloud applications. Has delivered live platforms across insurance, fintech, e-mobility, B2B e-commerce, and enterprise resource planning, owning each end to end from API design through deployment. Works across the JavaScript and TypeScript ecosystem (React, Next.js, Node.js, NestJS, React Native) with a focus on secure, well-structured systems: passwordless authentication (Passkeys/WebAuthn, TOTP), Rwandan financial and tax compliance, applied machine learning for risk scoring, and load and stress testing with k6 and Apache JMeter.'
 
 export const cvSkills = [
   {
@@ -52,7 +52,7 @@ export const cvSkills = [
   {
     label: 'Security & Payments',
     value:
-      'WebAuthn/Passkeys, TOTP 2FA, Stripe API, Airtel Money API, EBM Tax Invoicing, BNR Regulatory Compliance',
+      'WebAuthn/Passkeys, TOTP 2FA, Stripe API, MTN MoMo, Airtel Money API, USSD, EBM Tax Invoicing, BNR Regulatory Compliance',
   },
   {
     label: 'Testing & Performance',
@@ -155,6 +155,11 @@ export const cvExperience = [
 ]
 
 export const cvProjects = [
+  {
+    name: 'Mbunda: Football Fan Support Platform (mbunda.com, *933#)',
+    description:
+      'Bilingual web and USSD platform where fans support their club with MTN MoMo, once or on a recurring plan, with an admin portal, notifications and analytics. Built with Next.js, Express, PostgreSQL, Redis, and Docker.',
+  },
   {
     name: 'ClassPoint: Engineering & Construction Web Platform (classpointco.com)',
     description:

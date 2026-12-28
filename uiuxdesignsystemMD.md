@@ -5,6 +5,14 @@
 
 This is a daily staff workspace. The interface should read as a working operations tool, not a showcase.
 
+### How this portfolio adapts it
+
+The portfolio uses this document's colours, type, focus rings and status rules. It differs on purpose in these places, and the code in `src/theme/` is the reference for them:
+
+- Corners are rounded: 10px on cards, buttons and fields, 6px on chips, up to 16px on large panels.
+- Headings are larger and fluid, with Fraunces italic for taglines.
+- There is no sidebar or staff shell. A floating header links to the page sections.
+
 ---
 
 ## 1. What this document is for

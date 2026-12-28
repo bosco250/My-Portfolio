@@ -5,7 +5,6 @@ export const personal = {
   /** Path to a portrait in /public, e.g. '/portrait.jpg'. Leave empty to show initials. */
   photo: '',
   role: 'Full-Stack Engineer & Systems Architect',
-  roleExtended: 'Full-Stack Engineer · Systems Architect · Technical Consultant',
   location: 'Kigali, Rwanda',
   timezone: 'UTC+2',
   email: 'dusengimana06@gmail.com',
@@ -14,11 +13,10 @@ export const personal = {
   linkedin: 'https://www.linkedin.com/in/jean-bosco-dusengimana-b67b6a401',
   isAvailable: true,
   availabilityText: 'Open to opportunities',
-  heroTagline: "Full-stack developer building real-world web, mobile, and cloud platforms in Kigali. I take features from database design straight to production.",
   bio: [
     "I'm a full-stack software developer based in Kigali, Rwanda. I build high-performing web, mobile, and cloud applications using React, Next.js, Node.js, NestJS, and React Native.",
-    "My work spans fintech telemetry, B2B marketplaces, insurance platforms, and enterprise ERPs. Whether it's implementing biometric Passkeys authentication, building compliance tools, or scaling real-time risk scoring, I focus on security, clean architecture, and reliable performance.",
-    "Completing my BSE in Computer Science at the University of Rwanda in 2026, I love solving complex technical challenges and turning ambitious ideas into production-ready software.",
+    "My work spans mobile money and USSD, fintech telemetry, B2B marketplaces, insurance platforms, and enterprise ERPs. Whether it's implementing biometric Passkeys authentication, building compliance tools, or scaling real-time risk scoring, I focus on security, clean architecture, and reliable performance.",
+    "I graduated from the University of Rwanda in 2026 with a BSE (Honours) in Computer Science. I love solving complex technical challenges and turning ambitious ideas into production-ready software.",
   ],
   currentRole: 'Software Developer at Uruti Hub Limited',
   education: 'BSE (Honours) Computer Science, University of Rwanda, 2022 to 2026',
@@ -32,20 +30,10 @@ export const personal = {
     { name: 'Kinyarwanda',  level: 'Native' },
     { name: 'French',       level: 'Basic' },
   ],
-  workingStyle: [
-    'Understand the core problem before writing code',
-    'Take complete ownership from database schema to UI',
-    'Write clean, readable code that scales effortlessly',
-    'Bake security and authentication in from day one',
-    'Stress-test systems before launch, not after',
-  ],
-  currentlyLearning: 'Exploring distributed system architecture and practical machine learning for predictive risk scoring.',
-  funFacts: [
-    'I do my best debugging after 11pm with lo-fi music',
-    'Built and launched a winning product in 48 hours at a national hackathon',
-    'Believer that simple, well-structured code beats over-engineering every time',
-  ],
 }
+
+/** Industries the projects below serve. Used in the hero and the work section. */
+export const industries = ['insurance', 'fintech', 'e-mobility', 'B2B commerce', 'ERP', 'sports']
 
 export const achievement = {
   title: '1st Place, Hanga Pitch Hackathon 2024',
@@ -54,6 +42,41 @@ export const achievement = {
 }
 
 export const projects = [
+  {
+    id: 'mbunda',
+    title: 'Mbunda',
+    shortTitle: 'Mbunda',
+    tagline: 'Football fan support platform: back your club with MTN MoMo, on the web or by dialling *933# without internet.',
+    category: 'Fan Support & Payments',
+    status: 'live' as const,
+    liveUrl: 'https://mbunda.com',
+    githubUrl: '',
+    /** Phone shortcode, for projects that also run on USSD. */
+    shortcode: '*933#',
+    screenshot: '/work/mbunda.webp',
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Material UI', 'Express 5', 'PostgreSQL', 'MongoDB GridFS', 'Redis', 'USSD', 'MTN MoMo', 'Docker'],
+    problem: 'Rwandan football fans needed a simple way to support their clubs regularly, including fans with a basic phone and no internet.',
+    solution: 'Built a bilingual platform where fans choose a club, an amount and a schedule: once, daily, weekly or monthly. The website and the *933# menu share the same clubs, plans and payments, with an admin portal for clubs, payments, notifications and analytics.',
+    challenges: [
+      {
+        problem: 'Reaching fans without internet',
+        solution: 'Built a USSD menu on *933# with sessions held in Redis, so a fan on any phone can choose a club and approve the payment with a MoMo PIN.',
+      },
+      {
+        problem: 'Recurring payments that stay safe',
+        solution: 'Fans approve auto-debit once and can stop at any time. When a payment gets no clear answer, the system checks the same reference instead of charging again, which guards against double payments.',
+      },
+      {
+        problem: 'Keeping fans informed',
+        solution: 'Added in-app, email and SMS messages in Kinyarwanda and English that name the club and give a clear next step when a payment fails or an approval expires.',
+      },
+    ],
+    metrics: [
+      { label: 'Shortcode', value: '*933#' },
+      { label: 'Channels', value: 'Web + USSD' },
+      { label: 'Languages', value: '2' },
+    ],
+  },
   {
     id: 'urutimall',
     title: 'UrutiMall / UrutiShop',
@@ -272,7 +295,7 @@ export const skills = [
   },
   {
     category: 'Security & Payments',
-    items: ['WebAuthn/Passkeys', 'TOTP 2FA', 'Stripe API', 'Airtel Money API', 'EBM Tax Invoicing', 'BNR Compliance'],
+    items: ['WebAuthn/Passkeys', 'TOTP 2FA', 'Stripe API', 'MTN MoMo', 'Airtel Money API', 'USSD', 'EBM Tax Invoicing', 'BNR Compliance'],
   },
   {
     category: 'Testing & Performance',

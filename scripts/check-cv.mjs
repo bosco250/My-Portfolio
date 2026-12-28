@@ -1,6 +1,6 @@
 /**
  * Renders the CV template to a file and asserts it is a real, text-based PDF.
- * Run with: node --experimental-strip-types scripts/check-cv.mjs
+ * Run with: npm run cv:check
  */
 import { renderToFile } from '@react-pdf/renderer'
 import { readFile, mkdir } from 'node:fs/promises'

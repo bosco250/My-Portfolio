@@ -1,3 +1,5 @@
+> **Planning notes, not the current site.** This early plan describes a Next.js and Sanity version that was not built. The site today is a single-page React app: see [README.md](README.md).
+
 # 03 — Features (Prioritized)
 
 ## 3.1 Must-Have Features (MVP — Ship These First)

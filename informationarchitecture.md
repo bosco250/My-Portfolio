@@ -1,3 +1,5 @@
+> **Planning notes, not the current site.** This early plan describes a Next.js and Sanity version that was not built. The site today is a single-page React app: see [README.md](README.md).
+
 # 02 — Information Architecture
 
 ## 2.1 Full Sitemap
