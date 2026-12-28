@@ -59,6 +59,7 @@ const mustContain = [
   'WORK EXPERIENCE',
   'EDUCATION',
   'CERTIFICATIONS',
+  'Merosix Company Ltd',
   'Uruti Hub Limited',
   'ZahabuCore',
   'WebAuthn',

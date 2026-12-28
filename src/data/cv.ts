@@ -67,9 +67,26 @@ export const cvSkills = [
 
 export const cvExperience = [
   {
+    role: 'Full-Stack Engineer',
+    company: 'Merosix Company Ltd',
+    period: 'August 2026 - Present',
+    location: 'Remote',
+    projects: [
+      {
+        name: 'Mbunda: Football Fan Support Platform (mbunda.com, *933#)',
+        bullets: [
+          'Built a live bilingual platform where fans support their club with MTN MoMo, once or on a recurring plan, on the web and through a USSD menu that works without internet.',
+          'Designed payment follow-up that guards against double charges, plus SMS, email and in-app notifications, and admin tools for payments and analytics.',
+        ],
+        stack:
+          'Next.js 16, React 19, TypeScript, Express 5, PostgreSQL, MongoDB GridFS, Redis, Docker.',
+      },
+    ],
+  },
+  {
     role: 'Software Developer',
     company: 'Uruti Hub Limited',
-    period: 'June 2025 - Present',
+    period: 'June 2025 - 2026',
     location: 'Kigali, Rwanda',
     projects: [
       {
@@ -155,11 +172,6 @@ export const cvExperience = [
 ]
 
 export const cvProjects = [
-  {
-    name: 'Mbunda: Football Fan Support Platform (mbunda.com, *933#)',
-    description:
-      'Bilingual web and USSD platform where fans support their club with MTN MoMo, once or on a recurring plan, with an admin portal, notifications and analytics. Built with Next.js, Express, PostgreSQL, Redis, and Docker.',
-  },
   {
     name: 'ClassPoint: Engineering & Construction Web Platform (classpointco.com)',
     description:

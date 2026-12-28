@@ -116,7 +116,7 @@ export default function About() {
             <Card sx={{ position: 'relative', zIndex: 1, mt: { xs: -10, sm: -14 }, p: { xs: 6, sm: 7 }, border: `1px solid ${neutral.border}`, boxShadow: shadow.dialog }}>
               {/* Quick facts */}
               <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: 4, rowGap: 5 }}>
-                <Fact icon={<BusinessOutlined />} label="Working at">Uruti Hub Limited</Fact>
+                <Fact icon={<BusinessOutlined />} label="Working at">Merosix, remote</Fact>
                 <Fact icon={<PlaceOutlined />} label="Based in">{personal.location}</Fact>
                 <Fact icon={<SchoolOutlined />} label="Education">BSE (Honours), University of Rwanda</Fact>
                 <Fact icon={<TranslateOutlined />} label="Speaks">English, Kinyarwanda, French</Fact>

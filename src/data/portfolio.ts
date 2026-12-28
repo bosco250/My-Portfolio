@@ -18,7 +18,6 @@ export const personal = {
     "My work spans mobile money and USSD, fintech telemetry, B2B marketplaces, insurance platforms, and enterprise ERPs. Whether it's implementing biometric Passkeys authentication, building compliance tools, or scaling real-time risk scoring, I focus on security, clean architecture, and reliable performance.",
     "I graduated from the University of Rwanda in 2026 with a BSE (Honours) in Computer Science. I love solving complex technical challenges and turning ambitious ideas into production-ready software.",
   ],
-  currentRole: 'Software Developer at Uruti Hub Limited',
   education: 'BSE (Honours) Computer Science, University of Rwanda, 2022 to 2026',
   certifications: [
     'JavaScript Algorithms and Data Structures, freeCodeCamp',
@@ -313,11 +312,24 @@ export const skills = [
 
 export const experience = [
   {
+    role: 'Full-Stack Engineer',
+    company: 'Merosix Company Ltd',
+    location: 'Remote',
+    period: 'August 2026 to Present',
+    description: 'Building and running Mbunda, a live platform where Rwandan football fans support their clubs with MTN MoMo, on the web and by dialling *933#.',
+    highlights: [
+      'Built one-time and recurring club support on the website and the *933# USSD menu, sharing the same clubs, plans and payments',
+      'Designed payment follow-up that checks an unclear payment by its reference instead of charging again, to guard against double payments',
+      'Added in-app, email and SMS messages in Kinyarwanda and English, with a clear next step when a payment fails',
+      'Built admin tools for clubs, payments, notifications and analytics across web and USSD',
+    ],
+  },
+  {
     role: 'Software Developer',
     company: 'Uruti Hub Limited',
     location: 'Kigali, Rwanda',
-    period: 'June 2025 to Present',
-    description: 'Building and shipping production platforms across insurance, fintech, e-mobility, B2B commerce, and enterprise resource planning. I own systems end to end, from API design and database schema through to deployment.',
+    period: 'June 2025 to 2026',
+    description: 'Built and shipped production platforms across insurance, fintech, e-mobility, B2B commerce, and enterprise resource planning. I owned systems end to end, from API design and database schema through to deployment.',
     highlights: [
       'Architected and shipped ZahabuCore, a live BNR-compliant insurance brokerage platform with a 30-day claims tracker, multi-insurer quote engine, and Tesseract.js OCR for KYC parsing',
       'Built the Locwise Rider Reliability Score engine, fusing GPS telemetry, battery swap frequency, and KYC stability into a 0 to 100 credit-risk score across four tiers',
